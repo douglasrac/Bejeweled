@@ -28,6 +28,15 @@ jobs:
           gradle :android:assembleRelease --stacktrace > build.log 2>&1 || { sleep 40; gradle :android:assembleRelease --stacktrace > build.log 2>&1; }
           r=$?; tail -60 build.log; exit $r
 
+      - name: Teste automatico com prints
+        continue-on-error: true
+        timeout-minutes: 6
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri > /dev/null
+          export LIBGL_ALWAYS_SOFTWARE=1
+          xvfb-run -a -s "-screen 0 1280x1100x24" gradle :desktop:run > test.log 2>&1 || true
+          tail -80 test.log
+
       - name: Enviar APK
         if: success()
         uses: actions/upload-artifact@v4
@@ -40,6 +49,8 @@ jobs:
         run: |
           mkdir -p /tmp/out
           cp build.log /tmp/out/ || true
+          cp test.log /tmp/out/ 2>/dev/null || true
+          mkdir -p /tmp/out/prints && cp shots/* /tmp/out/prints/ 2>/dev/null || true
           cp gemas/android/build/outputs/apk/release/*.apk /tmp/out/Gemas.apk 2>/dev/null || true
           cd /tmp/out
           git init -q -b apk-gemas

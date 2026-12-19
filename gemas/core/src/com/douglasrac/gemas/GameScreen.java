@@ -15,12 +15,12 @@ public class GameScreen extends ScreenAdapter implements Board.Listener {
 	public static final int MODE_TIMED = 1;
 	private static final float TIME_LIMIT = 90f;
 
-	private enum Overlay { NONE, PAUSE, GAMEOVER }
+	enum Overlay { NONE, PAUSE, GAMEOVER }
 
 	private final GemasGame game;
 	private final Assets assets;
 	private final int mode;
-	private final Board board;
+	final Board board;
 
 	private int score;
 	private float shownScore;
@@ -28,7 +28,7 @@ public class GameScreen extends ScreenAdapter implements Board.Listener {
 	private int level, levelStart, levelGoal;
 	private float timeLeft;
 	private float idleTimer;
-	private Overlay overlay = Overlay.NONE;
+	Overlay overlay = Overlay.NONE;
 	private String gameOverTitle = "";
 	private boolean newRecord;
 

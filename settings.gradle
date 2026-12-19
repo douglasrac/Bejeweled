@@ -12,6 +12,7 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = 'gemas'
-include ':core', ':android'
+include ':core', ':android', ':desktop'
 project(':core').projectDir = file('gemas/core')
 project(':android').projectDir = file('gemas/android')
+project(':desktop').projectDir = file('gemas/desktop')
