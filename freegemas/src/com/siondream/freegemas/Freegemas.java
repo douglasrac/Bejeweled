@@ -131,7 +131,7 @@ public class Freegemas implements ApplicationListener {
 		if (Gdx.app.getType() != ApplicationType.Android) {
 			_mousePos.x = Gdx.input.getX();
 			_mousePos.y = Gdx.input.getY();
-			_camera.unproject(_mousePos);
+			unproject(_mousePos);
 			_batch.draw(_imgMouse, _mousePos.x, _mousePos.y);
 		}
 		
@@ -202,6 +202,16 @@ public class Freegemas implements ApplicationListener {
 		return _batch;
 	}
 	
+	// Converte coordenadas de toque (tela) para coordenadas do jogo,
+	// levando em conta as faixas pretas laterais/superiores do viewport.
+	public Vector3 unproject(Vector3 screenCoords) {
+		if (_viewport == null) {
+			return _camera.unproject(screenCoords);
+		}
+		return _camera.unproject(screenCoords, _viewport.x, _viewport.y,
+								 _viewport.width, _viewport.height);
+	}
+
 	public OrthographicCamera getCamera() {
 		return _camera;
 	}

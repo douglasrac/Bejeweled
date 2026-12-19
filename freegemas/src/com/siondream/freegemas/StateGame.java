@@ -361,7 +361,7 @@ public class StateGame extends State {
 		// Update mouse pos
 		_mousePos.x = Gdx.input.getX();
 		_mousePos.y = Gdx.input.getY();
-		_parent.getCamera().unproject(_mousePos);
+		_parent.unproject(_mousePos);
 		
 		// LOADING STATE
 		if (_state == State.Loading) {
@@ -845,7 +845,7 @@ public class StateGame extends State {
 		if (arg3 == 0){ // Left mouse button clicked
 	        _mousePos.x = arg0;
 	        _mousePos.y = arg1;
-	        _parent.getCamera().unproject(_mousePos);
+	        _parent.unproject(_mousePos);
 	        
 	        // Button 
 	        if (_exitButton.isClicked((int)_mousePos.x, (int)_mousePos.y)) {
@@ -882,9 +882,18 @@ public class StateGame extends State {
 
 	            else if (_state == State.SelectedGem) { // Si ya hab�a una gema marcada
 	                if (!checkClickedSquare((int)_mousePos.x, (int)_mousePos.y)) {
-	                    _selectedSquareFirst.x = -1;
-	                    _selectedSquareFirst.y = -1;
-	                    _state = State.Wait;		    
+	                    Coord coord = getCoord((int)_mousePos.x, (int)_mousePos.y);
+	                    if (coord.x == _selectedSquareFirst.x && coord.y == _selectedSquareFirst.y) {
+	                        // Tocou na mesma gema: desmarca
+	                        _selectedSquareFirst.x = -1;
+	                        _selectedSquareFirst.y = -1;
+	                        _state = State.Wait;
+	                    }
+	                    else {
+	                        // Tocou em outra gema: passa a selecionar essa
+	                        _selectedSquareFirst.x = coord.x;
+	                        _selectedSquareFirst.y = coord.y;
+	                    }
 	                }
 	            }
 	        }
@@ -894,20 +903,34 @@ public class StateGame extends State {
 	}
 
 	@Override
+	public boolean touchDragged(int arg0, int arg1, int arg2) {
+		if (arg2 == 0 && _state == State.SelectedGem) {
+			_mousePos.x = arg0;
+			_mousePos.y = arg1;
+			_parent.unproject(_mousePos);
+
+			// Arrastar o dedo ate uma gema vizinha troca as duas (swipe)
+			if (overGem((int)_mousePos.x, (int)_mousePos.y)) {
+				Coord res = getCoord((int)_mousePos.x, (int)_mousePos.y);
+				if (Math.abs(res.x - _selectedSquareFirst.x) + Math.abs(res.y - _selectedSquareFirst.y) == 1) {
+					if (!checkClickedSquare((int)_mousePos.x, (int)_mousePos.y)) {
+						// Troca invalida: solta a selecao
+						_selectedSquareFirst.x = -1;
+						_selectedSquareFirst.y = -1;
+						_state = State.Wait;
+					}
+				}
+			}
+		}
+		return false;
+	}
+
+	@Override
 	public boolean touchUp(int arg0, int arg1, int arg2, int arg3) {
 		if (arg3 == 0){ // Left mouse button clicked
 	        _mousePos.x = arg0;
 	        _mousePos.y = arg1;
-	        _parent.getCamera().unproject(_mousePos);
-	        
-	        if (_state == State.SelectedGem) {
-
-	            Coord res = getCoord((int)_mousePos.x, (int)_mousePos.y);
-
-	            if(!(res == _selectedSquareFirst)) {
-	                checkClickedSquare((int)_mousePos.x, (int)_mousePos.y);
-	            }
-	        }
+	        _parent.unproject(_mousePos);
 	        
 	        _hintButton.touchUp();
 	        _musicButton.touchUp();

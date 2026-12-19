@@ -265,7 +265,15 @@ public class StateMenu extends State {
 				currentOption = 0;
 			}
 			
-			if (_readyToChange && currentOption == _selectedOption) {
+			if (Gdx.app.getType() == ApplicationType.Android) {
+				// No celular, um toque na opcao ja abre
+				currentOption = getOptionStrict();
+				if (currentOption >= 0 && currentOption < _options.size) {
+					_selectedOption = currentOption;
+					_parent.changeState(_options.get(_selectedOption).getSecond());
+				}
+			}
+			else if (_readyToChange && currentOption == _selectedOption) {
 				_parent.changeState(_options.get(_selectedOption).getSecond());
 			}
 			else {
@@ -298,11 +306,25 @@ public class StateMenu extends State {
 		_readyToChange = false;
 	}
 	
+	// Opcao exatamente sob o toque, ou -1 se tocou fora do menu
+	private int getOptionStrict() {
+	    _mousePos.x = Gdx.input.getX();
+	    _mousePos.y = Gdx.input.getY();
+	    _parent.unproject(_mousePos);
+
+	    float offset = _mousePos.y - (_menuStart.y - _menuGap / 4);
+	    if (offset < 0) {
+	    	return -1;
+	    }
+	    int option = (int)(offset / _menuGap);
+	    return option < _options.size ? option : -1;
+	}
+
 	private int getOption() {
 		// Mouse position and selected option
 	    _mousePos.x = Gdx.input.getX();
 	    _mousePos.y = Gdx.input.getY();
-	    _parent.getCamera().unproject(_mousePos);
+	    _parent.unproject(_mousePos);
 
 	    if (_mousePos.y >= _menuStart.y - 100 && _mousePos.y < _menuEnd.y + 100) {
 	       return (int)(_mousePos.y - _menuStart.y) / _menuGap;
