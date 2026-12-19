@@ -11,7 +11,7 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = 'freegemas'
+rootProject.name = 'gemas'
 include ':core', ':android'
-project(':core').projectDir = file('freegemas')
-project(':android').projectDir = file('freegemas-android')
+project(':core').projectDir = file('gemas/core')
+project(':android').projectDir = file('gemas/android')

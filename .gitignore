@@ -14,4 +14,5 @@ WEB-INF/*
 .gradle/
 build/
 local.properties
+gemas/android/libs/
 freegemas-android/libs/

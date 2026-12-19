@@ -3,15 +3,15 @@ apply plugin: 'com.android.application'
 configurations { natives }
 
 android {
-    namespace 'com.siondream.freegemas'
+    namespace 'com.douglasrac.gemas'
     compileSdk 35
 
     defaultConfig {
-        applicationId 'com.siondream.freegemas'
+        applicationId 'com.douglasrac.gemas'
         minSdk 21
         targetSdk 35
-        versionCode 2
-        versionName '1.1'
+        versionCode 1
+        versionName '1.0'
     }
 
     sourceSets {
@@ -24,6 +24,16 @@ android {
         }
     }
 
+    signingConfigs {
+        // Chave fixa do projeto: permite instalar atualizacoes por cima
+        gemas {
+            storeFile file('gemas.keystore')
+            storePassword 'gemas123'
+            keyAlias 'gemas'
+            keyPassword 'gemas123'
+        }
+    }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
@@ -32,8 +42,7 @@ android {
     buildTypes {
         release {
             minifyEnabled false
-            // Assinado com a chave de debug para poder instalar direto no celular
-            signingConfig signingConfigs.debug
+            signingConfig signingConfigs.gemas
         }
     }
 }
@@ -41,14 +50,12 @@ android {
 dependencies {
     implementation project(':core')
     implementation "com.badlogicgames.gdx:gdx-backend-android:$gdxVersion"
-    implementation "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"
     ['armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'].each { abi ->
         natives "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-$abi"
         natives "com.badlogicgames.gdx:gdx-freetype-platform:$gdxVersion:natives-$abi"
     }
 }
 
-// Copia as bibliotecas nativas do libGDX para libs/<abi>
 tasks.register('copyAndroidNatives') {
     doFirst {
         configurations.natives.copy().files.each { jar ->
