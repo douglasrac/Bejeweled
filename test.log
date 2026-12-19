@@ -1,0 +1,28 @@
+> Task :core:compileJava UP-TO-DATE
+> Task :core:processResources NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :desktop:compileJava
+> Task :desktop:processResources NO-SOURCE
+> Task :desktop:classes
+
+> Task :desktop:run
+[teste] menu ok, tocando em Classico
+[teste] tela de jogo: true fase=IDLE
+[teste] jogada encontrada: 1,3 -> 1,4
+[teste] apos arrastar: fase=SWAP
+[teste] fase apos cascata=IDLE
+[teste] toque-toque: fase=SWAP
+[teste] dica: tempo=3.0
+[teste] musica antes=true depois=false
+[teste] pausa: overlay=PAUSE
+[teste] som antes=true depois=false
+[teste] continuar: overlay=NONE
+[teste] forcando fim de jogo
+[teste] voltou ao menu: true
+[teste] modo tempo: true
+[teste] menu de novo: true
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797724085668.json
+
+BUILD SUCCESSFUL in 21s
+4 actionable tasks: 2 executed, 2 up-to-date

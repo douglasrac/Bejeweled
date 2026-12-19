@@ -1,0 +1,15 @@
+40: menu ok, tocando em Classico
+200: tela de jogo: true fase=IDLE
+205: jogada encontrada: 1,3 -> 1,4
+205: apos arrastar: fase=SWAP
+330: fase apos cascata=IDLE
+330: toque-toque: fase=SWAP
+450: dica: tempo=3.0
+480: musica antes=true depois=false
+490: pausa: overlay=PAUSE
+505: som antes=true depois=false
+505: continuar: overlay=NONE
+520: forcando fim de jogo
+590: voltou ao menu: true
+760: modo tempo: true
+765: menu de novo: true
