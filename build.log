@@ -1,0 +1,81 @@
+
+Welcome to Gradle 8.11.1!
+
+Here are the highlights of this release:
+ - Parallel load and store for Configuration Cache
+ - Java compilation errors at the end of the build output
+ - Consolidated report for warnings and deprecations
+
+For more details see https://docs.gradle.org/8.11.1/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Task :core:compileJava
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :core:processResources NO-SOURCE
+> Task :core:classes
+> Task :core:jar
+> Task :android:preBuild UP-TO-DATE
+> Task :android:preReleaseBuild UP-TO-DATE
+> Task :android:javaPreCompileRelease
+> Task :android:generateReleaseResValues
+> Task :android:checkReleaseAarMetadata
+> Task :android:mapReleaseSourceSetPaths
+> Task :android:generateReleaseResources
+> Task :android:packageReleaseResources
+> Task :android:mergeReleaseResources
+> Task :android:createReleaseCompatibleScreenManifests
+> Task :android:extractDeepLinksRelease
+> Task :android:parseReleaseLocalResources
+> Task :android:processReleaseMainManifest
+> Task :android:processReleaseManifest
+> Task :android:extractProguardFiles
+> Task :android:copyAndroidNatives
+> Task :android:mergeReleaseJniLibFolders
+> Task :android:processReleaseManifestForPackage
+> Task :android:processReleaseResources
+> Task :android:mergeReleaseNativeLibs
+> Task :android:compileReleaseJavaWithJavac
+> Task :android:generateReleaseLintVitalReportModel
+
+> Task :android:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libgdx-freetype.so, libgdx.so.
+
+> Task :android:extractReleaseNativeSymbolTables
+> Task :android:checkReleaseDuplicateClasses
+> Task :android:dexBuilderRelease
+> Task :android:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :android:desugarReleaseFileDependencies
+> Task :android:mergeReleaseStartupProfile
+> Task :android:lintVitalAnalyzeRelease
+> Task :android:mergeReleaseArtProfile
+> Task :android:mergeReleaseGlobalSynthetics
+> Task :android:lintVitalReportRelease
+> Task :android:mergeReleaseShaders
+> Task :android:lintVitalRelease
+> Task :android:compileReleaseShaders NO-SOURCE
+> Task :android:generateReleaseAssets UP-TO-DATE
+> Task :android:mergeReleaseAssets
+> Task :android:compressReleaseAssets
+> Task :android:extractReleaseVersionControlInfo
+> Task :android:processReleaseJavaRes NO-SOURCE
+> Task :android:collectReleaseDependencies
+> Task :android:sdkReleaseDependencyData
+> Task :android:mergeReleaseJavaResource
+> Task :android:mergeExtDexRelease
+> Task :android:validateSigningRelease
+> Task :android:writeReleaseAppMetadata
+> Task :android:optimizeReleaseResources
+> Task :android:writeReleaseSigningConfigVersions
+> Task :android:mergeDexRelease
+> Task :android:compileReleaseArtProfile
+> Task :android:packageRelease
+> Task :android:createReleaseApkListingFileRedirect
+> Task :android:assembleRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797722418827.json
+[Incubating] Problems report is available at: file:///home/runner/work/Bejeweled/Bejeweled/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 1m 16s
+49 actionable tasks: 49 executed
