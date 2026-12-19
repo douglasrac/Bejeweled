@@ -8,7 +8,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
-import com.badlogic.gdx.graphics.g2d.BitmapFont.TextBounds;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.math.Vector2;
 
 public class StateHowto extends State {
@@ -63,7 +63,7 @@ public class StateHowto extends State {
 		_helpText = _lang.getString("help_text");
 		
 		// Set loading position
-		TextBounds bounds = _fontLoading.getBounds(_loadingText);
+		GlyphLayout bounds = new GlyphLayout(_fontLoading, _loadingText);
 		_loadingPos = new Vector2((Freegemas.VIRTUAL_WIDTH - bounds.width) / 2, (Freegemas.VIRTUAL_HEIGHT - bounds.height) / 2);
 		
 		_readyToChange = false;
@@ -107,7 +107,7 @@ public class StateHowto extends State {
 		_imgBackground.flip(false, true);
 		
 		// Set positions now that we now about sizes
-		TextBounds bounds = _fontTitle.getBounds(_titleText);
+		GlyphLayout bounds = new GlyphLayout(_fontTitle, _titleText);
 		_titlePos = new Vector2(315 + (Freegemas.VIRTUAL_WIDTH - 400 - bounds.width) / 2, 55);
 		_helpPos = new Vector2(375, 175);
 		
@@ -144,7 +144,7 @@ public class StateHowto extends State {
 		_fontTitle.setColor(1.0f, 1.0f, 1.0f, 1.0f);
 		_fontTitle.draw(batch, _titleText, _titlePos.x, _titlePos.y);
 		
-		_fontText.drawWrapped(batch, _helpText, _helpPos.x, _helpPos.y, Freegemas.VIRTUAL_WIDTH - 450);
+		_fontText.draw(batch, _helpText, _helpPos.x, _helpPos.y, Freegemas.VIRTUAL_WIDTH - 450, com.badlogic.gdx.utils.Align.left, true);
 	}
 	
 	@Override

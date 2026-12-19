@@ -8,7 +8,7 @@ import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.graphics.g2d.BitmapFont.TextBounds;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Vector2;
@@ -170,7 +170,7 @@ public class StateMenu extends State {
 		int numOptions = _options.size;
 		
 		for (int i = 0; i < numOptions; ++i) {
-			TextBounds bounds = _fontMenu.getBounds(_options.get(i).getFirst());
+			GlyphLayout bounds = new GlyphLayout(_fontMenu, _options.get(i).getFirst());
 			
 			if (bounds.width > maxWidth) {
 				maxWidth = bounds.width;
@@ -217,7 +217,7 @@ public class StateMenu extends State {
 		// STATE LOADING - Just render loading
 		if (_state == State.Loading) {
 			String loading = _lang.getString("Loading...");
-			TextBounds bounds = _fontLoading.getBounds(loading);
+			GlyphLayout bounds = new GlyphLayout(_fontLoading, loading);
 			_fontLoading.draw(batch,
 						     loading,
 						     (Freegemas.VIRTUAL_WIDTH - bounds.width) / 2,
@@ -235,7 +235,7 @@ public class StateMenu extends State {
 	    int numOptions = _options.size;
 		
 		for (int i = 0; i < numOptions; ++i) {
-			TextBounds bounds = _fontMenu.getBounds(_options.get(i).getFirst());
+			GlyphLayout bounds = new GlyphLayout(_fontMenu, _options.get(i).getFirst());
 			
 			_fontMenu.setColor(0.0f, 0.0f, 0.0f, 0.5f);
 			_fontMenu.draw(batch, _options.get(i).getFirst(), (Freegemas.VIRTUAL_WIDTH - bounds.width) / 2, _menuStart.y + i * _menuGap + 4);

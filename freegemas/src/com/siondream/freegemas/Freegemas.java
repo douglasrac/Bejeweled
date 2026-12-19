@@ -6,7 +6,7 @@ import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.ApplicationListener;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.assets.AssetManager;
-import com.badlogic.gdx.graphics.GL10;
+import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -110,7 +110,7 @@ public class Freegemas implements ApplicationListener {
 	public void render() {
 		// Clear the screen, update the camera and make the sprite batch
         // use its matrices.
-        Gdx.gl.glClear(GL10.GL_COLOR_BUFFER_BIT);
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         _camera.update();
         //_camera.apply(Gdx.gl10);
         Gdx.gl.glViewport((int) _viewport.x, (int) _viewport.y,
@@ -240,7 +240,7 @@ public class Freegemas implements ApplicationListener {
 			_currentState.resume();
 			
 			// Listen to back key (android)
-			Gdx.input.setCatchBackKey(true);
+			Gdx.input.setCatchKey(com.badlogic.gdx.Input.Keys.BACK, true);
 		}
 	}
 	

@@ -9,12 +9,14 @@ public class MainActivity extends AndroidApplication {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        
+
         Freegemas.setPlatformResolver(new AndroidResolver());
-        
+
         AndroidApplicationConfiguration cfg = new AndroidApplicationConfiguration();
-        cfg.useGL20 = true;
-        
+        cfg.useImmersiveMode = true;
+        cfg.useAccelerometer = false;
+        cfg.useCompass = false;
+
         initialize(new Freegemas(), cfg);
     }
 }

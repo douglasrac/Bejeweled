@@ -8,7 +8,7 @@ import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.graphics.g2d.BitmapFont.TextBounds;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.ParticleEffect;
 import com.badlogic.gdx.graphics.g2d.ParticleEffectPool;
 import com.badlogic.gdx.graphics.g2d.ParticleEffectPool.PooledEffect;
@@ -606,7 +606,7 @@ public class StateGame extends State {
 		// STATE LOADING
 		if (_state == State.Loading) {
 			String loading = _lang.getString("Loading...");
-			TextBounds bounds = _fontLoading.getBounds(loading);
+			GlyphLayout bounds = new GlyphLayout(_fontLoading, loading);
 			_fontLoading.draw(batch,
 							  loading,
 							  (Freegemas.VIRTUAL_WIDTH - bounds.width) / 2,
@@ -629,7 +629,7 @@ public class StateGame extends State {
 		_fontText.draw(batch, _lang.getString("Points"), 78, 40);
 		_fontScore.draw(batch,
 						"" + _points,
-						452 - _fontScore.getBounds("" + _points).width,
+						452 - new GlyphLayout(_fontScore, "" + _points).width,
 						93);
 		
 		// Draw the time
@@ -638,7 +638,7 @@ public class StateGame extends State {
 				 
 		_fontTime.draw(batch,
 				_txtTime,
-				390 - _fontTime.getBounds(_txtTime).width,
+				390 - new GlyphLayout(_fontTime, _txtTime).width,
 				237);
 		
 		// Draw board

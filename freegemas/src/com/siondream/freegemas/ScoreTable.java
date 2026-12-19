@@ -7,7 +7,7 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.graphics.g2d.BitmapFont.TextBounds;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.XmlReader;
@@ -64,7 +64,7 @@ public class ScoreTable implements Input.TextInputListener {
 		_titleText = _lang.getString("Best scores");
 		
 		// Positions
-		TextBounds bounds = _fontTitle.getBounds(_titleText);
+		GlyphLayout bounds = new GlyphLayout(_fontTitle, _titleText);
 		_titlePos = new Vector2(548 + (Freegemas.VIRTUAL_WIDTH - 548 - 80 - bounds.width) / 2, 144);
 		_firstScorePos = new Vector2(695, 260);
 		_scoreYGap = 60;
@@ -78,7 +78,7 @@ public class ScoreTable implements Input.TextInputListener {
 		}
 		
 		if (newScore) {
-			Gdx.input.getTextInput(this, _lang.getString("You're top 5! Enter your name"), "");
+			Gdx.input.getTextInput(this, _lang.getString("You're top 5! Enter your name"), "", "");
 		}
 		else
 		{
@@ -110,9 +110,9 @@ public class ScoreTable implements Input.TextInputListener {
 		XmlReader reader = new XmlReader();
 		Element root;
 		try {
-			if (Gdx.files.external(SCORES_FILE).exists())
+			if (Gdx.files.local(SCORES_FILE).exists())
 			{
-				root = reader.parse(Gdx.files.external(SCORES_FILE));
+				root = reader.parse(Gdx.files.local(SCORES_FILE));
 				Array<Element> scores =  root.getChildrenByNameRecursively("score");
 				
 				for (int i = 0; i < scores.size; ++i) {
@@ -140,7 +140,7 @@ public class ScoreTable implements Input.TextInputListener {
 			
 			xml = xml.pop();
 			
-			FileHandle file = Gdx.files.external(SCORES_FILE);
+			FileHandle file = Gdx.files.local(SCORES_FILE);
 			file.writeString(writer.toString(), false);
 			
 			

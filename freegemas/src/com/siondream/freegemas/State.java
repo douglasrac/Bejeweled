@@ -46,7 +46,7 @@ public class State implements InputProcessor {
 	}
 
 	@Override
-	public boolean scrolled(int arg0) {
+	public boolean scrolled(float amountX, float amountY) {
 		return false;
 	}
 
@@ -61,7 +61,12 @@ public class State implements InputProcessor {
 	}
 
 	@Override
-	public boolean touchMoved(int arg0, int arg1) {
+	public boolean mouseMoved(int arg0, int arg1) {
+		return false;
+	}
+
+	@Override
+	public boolean touchCancelled(int arg0, int arg1, int arg2, int arg3) {
 		return false;
 	}
 

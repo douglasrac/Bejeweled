@@ -10,3 +10,8 @@ gwt-unitCache/*
 war/assets/*
 com.siondream.freegemas.GwtDefinition/*
 WEB-INF/*
+# Gradle / Android
+.gradle/
+build/
+local.properties
+freegemas-android/libs/
