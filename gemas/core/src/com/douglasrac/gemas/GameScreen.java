@@ -102,7 +102,7 @@ public class GameScreen extends ScreenAdapter implements Board.Listener {
 	private void layout() {
 		float w = game.worldW(), h = game.worldH();
 		float bottomBarY = 36, bottomBarH = 112;
-		hudH = 230;
+		hudH = 250;
 		hudY = h - 28 - hudH;
 
 		float cell = Math.min((w - 48) / Board.N, 86f);
@@ -231,11 +231,11 @@ public class GameScreen extends ScreenAdapter implements Board.Listener {
 
 		float top = hudY + hudH;
 		game.drawLeft(assets.fontSmall, "PONTOS", 52, top - 38, tmp.set(0.7f, 0.8f, 1f, 1f));
-		game.drawLeft(assets.fontDigits, String.valueOf((int) shownScore), 50, top - 104, Color.WHITE);
+		game.drawLeft(assets.fontDigits, String.valueOf((int) shownScore), 50, top - 98, Color.WHITE);
 		game.drawRight(assets.fontSmall, "RECORDE", w - 52, top - 38, tmp.set(0.7f, 0.8f, 1f, 1f));
 		game.drawRight(assets.fontDigitsSmall, String.valueOf(Math.max(best, score)), w - 52, top - 88, Color.GOLD);
 
-		float barX = 52, barW = w - 104, barH = 34, barY = hudY + 30;
+		float barX = 52, barW = w - 104, barH = 30, barY = hudY + 24;
 		float progress;
 		String label;
 		Color fill;
@@ -251,7 +251,7 @@ public class GameScreen extends ScreenAdapter implements Board.Listener {
 			else fill = tmp.set(0.4f, 0.9f, 0.4f, 1f);
 		}
 		progress = MathUtils.clamp(progress, 0f, 1f);
-		game.drawLeft(assets.fontSmall, label, barX, barY + barH + 26, Color.WHITE);
+		game.drawLeft(assets.fontSmall, label, barX, barY + barH + 22, Color.WHITE);
 		game.drawPanel(barX, barY, barW, barH, new Color(1f, 1f, 1f, 0.12f));
 		if (progress > 0.02f) {
 			float fw = Math.max(barH, barW * progress);
